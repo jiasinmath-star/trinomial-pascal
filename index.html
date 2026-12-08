@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="互動探索 1 至 64 層三項式係數，直接讀出格內係數，並比較非 2 到非 10 的倍數塗黑圖形。">
+  <title>三項式係數三角形｜1～64 層互動圖</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#diagram">跳到互動圖</a>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="formula" aria-label="一加 x 加 x 平方的 n 次方">(1 + x + x<sup>2</sup>)<sup>n</sup></p>
+        <h1>三項式係數三角形</h1>
+        <p class="intro">展開 1～64 層，讀出每格的係數，觀察非 2 到非 10 的倍數塗黑後的圖形。</p>
+      </div>
+      <div class="hero-note">
+        <span>每一格怎麼算？</span>
+        <p>左上 ＋ 正上 ＋ 右上</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="diagram" class="wrap">
+    <section class="panel" aria-labelledby="chart-title">
+      <div class="toolbar">
+        <fieldset class="rules">
+          <legend>塗黑規則</legend>
+          <div class="mode-controls" role="group" aria-label="選擇非幾的倍數塗黑">
+            <button type="button" data-divisor="0" aria-pressed="false">係數圖</button>
+            <button type="button" data-divisor="2" aria-pressed="true">非 2 的倍數</button>
+            <button type="button" data-divisor="3" aria-pressed="false">非 3 的倍數</button>
+            <button type="button" data-divisor="4" aria-pressed="false">非 4 的倍數</button>
+            <button type="button" data-divisor="5" aria-pressed="false">非 5 的倍數</button>
+            <button type="button" data-divisor="6" aria-pressed="false">非 6 的倍數</button>
+            <button type="button" data-divisor="7" aria-pressed="false">非 7 的倍數</button>
+            <button type="button" data-divisor="8" aria-pressed="false">非 8 的倍數</button>
+            <button type="button" data-divisor="9" aria-pressed="false">非 9 的倍數</button>
+            <button type="button" data-divisor="10" aria-pressed="false">非 10 的倍數</button>
+          </div>
+        </fieldset>
+        <div class="layers">
+          <label for="layer-range">顯示層數</label>
+          <input id="layer-range" type="range" min="1" max="64" value="64">
+          <div class="numeric-layer">
+            <input id="layer-number" type="number" min="1" max="64" value="64" inputmode="numeric" aria-label="輸入顯示層數">
+            <span>層</span>
+          </div>
+          <button id="play" class="play-button" type="button" aria-pressed="false">播放 1～64 層</button>
+        </div>
+      </div>
+
+      <div class="chart-head">
+        <div>
+          <h2 id="chart-title">64 層｜非 2 的倍數塗黑</h2>
+          <p id="legend">黑格為除以 2 有餘數的係數，白格為 2 的倍數。</p>
+        </div>
+        <button id="save-chart" type="button" class="save-button">下載目前圖形</button>
+      </div>
+      <div class="view-bar">
+        <div class="mode-controls" role="group" aria-label="顯示方式">
+          <button id="show-numbers" type="button" aria-pressed="true">完整數字</button>
+          <button id="show-overview" type="button" aria-pressed="false">整體圖形</button>
+        </div>
+        <div class="zoom" role="group" aria-label="圖形縮放">
+          <button id="zoom-out" type="button" aria-label="縮小圖形">−</button>
+          <button id="zoom-fit" type="button">重設縮放</button>
+          <button id="zoom-in" type="button" aria-label="放大圖形">＋</button>
+        </div>
+      </div>
+      <p id="chart-hint" class="chart-hint">長係數會在同一格內分行。可以捲動圖形或用下方選單定位到指定格子。</p>
+      <div id="chart-viewport" class="chart-viewport" tabindex="0" aria-label="可捲動的三角形圖" aria-describedby="chart-hint">
+        <svg id="chart" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三項式係數三角形"></svg>
+      </div>
+
+      <div class="lookup" role="group" aria-label="查閱一格的係數">
+        <p>點選格子，或用下拉選單查係數。</p>
+        <div class="coordinates">
+          <label for="row-select">指數 <var>n</var></label>
+          <select id="row-select"></select>
+          <label for="power-select">次方 <var>k</var></label>
+          <select id="power-select"></select>
+        </div>
+        <output id="coefficient-result" class="result" aria-live="polite"></output>
+      </div>
+    </section>
+
+    <section class="observation" aria-labelledby="observation-title">
+      <div>
+        <h2 id="observation-title">非 2 的倍數｜第 33 層的三個黑格</h2>
+        <p>當 <var>n</var>＝32，只有 <var>x</var><sup>0</sup>、<var>x</var><sup>32</sup>、<var>x</var><sup>64</sup> 的係數是奇數。從這三格往下，上方 32 層的圖樣會在左、中、右重現。兩個黑格重疊時，奇數加奇數是偶數，因此留白。</p>
+      </div>
+      <button id="show-33" type="button">查看前 33 層</button>
+    </section>
+  </main>
+</body>
+</html>
